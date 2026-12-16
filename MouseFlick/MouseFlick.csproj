@@ -10,14 +10,16 @@
     <Nullable>enable</Nullable>
     <AssemblyName>MouseFlick</AssemblyName>
     <RootNamespace>MouseFlick</RootNamespace>
-    <Version>1.0.1</Version>
-    <FileVersion>1.0.1.0</FileVersion>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
     <Product>MouseFlick</Product>
     <Company>Rare⚡︎Tsuhai</Company>
     <Copyright>© Rare⚡︎Tsuhai</Copyright>
     <ApplicationIcon>Assets\MouseFlick.ico</ApplicationIcon>
     <!-- Allows building the project on non-Windows machines for CI checks. -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- Bundle native DLLs into the single-file exe so it runs alone. -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
   </PropertyGroup>
 
   <ItemGroup>
