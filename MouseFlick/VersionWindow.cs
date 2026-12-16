@@ -8,7 +8,7 @@ namespace MouseFlick;
 
 public sealed class VersionWindow : Window
 {
-    public const string Version = "1.0";
+    public const string Version = "1.0.0";
     public const string Credit = "Rare⚡︎Tsuhai";
 
     public VersionWindow()
