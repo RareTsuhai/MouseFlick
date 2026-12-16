@@ -2,6 +2,7 @@
 
 パソコンのマウスでフリック入力する Windows 用ツールです。
 スマホのフリック入力をマウスでできるようにしたもので、普段の IME でそのまま漢字変換できます。
+<img width="1280" height="720" alt="pad" src="https://github.com/user-attachments/assets/3f5c1935-c0cc-4a8c-ae50-cd60978e26f9" />
 
 バージョン 1.0
 © Rare⚡︎Tsuhai
