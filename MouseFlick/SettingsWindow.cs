@@ -204,10 +204,10 @@ public sealed class SettingsWindow : Window
         var leftDropdowns = new StackPanel();
         leftDropdowns.Children.Add(Dropdown("テーマ", _themeBox));
         leftDropdowns.Children.Add(Dropdown("入力時の効果音", _soundBox));
-        leftDropdowns.Children.Add(Dropdown("起動方法", _hotkeyBox));
+        leftDropdowns.Children.Add(Dropdown("パッドの表示位置", _positionBox));
         var rightDropdowns = new StackPanel();
+        rightDropdowns.Children.Add(Dropdown("起動方法", _hotkeyBox));
         rightDropdowns.Children.Add(Dropdown("閉じる方法", _closeHotkeyBox));
-        rightDropdowns.Children.Add(Dropdown("パッドの表示位置", _positionBox));
         Grid.SetColumn(rightDropdowns, 2);
         dropdowns.Children.Add(leftDropdowns);
         dropdowns.Children.Add(rightDropdowns);

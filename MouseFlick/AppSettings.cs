@@ -40,7 +40,7 @@ public sealed class AppSettings
 {
     public string ThemeName { get; set; } = Themes.DefaultName;
     public HotkeyKind Hotkey { get; set; } = HotkeyKind.LeftRightChord;
-    public CloseHotkeyKind CloseHotkey { get; set; } = CloseHotkeyKind.None;
+    public CloseHotkeyKind CloseHotkey { get; set; } = CloseHotkeyKind.LeftRightChord;
     public BoardPositionKind BoardPosition { get; set; } = BoardPositionKind.AboveMouseCursor;
 
     /// <summary>Seconds the button must be held before the board appears.</summary>

@@ -475,6 +475,25 @@ public sealed class AppController : IDisposable
             return;
         }
 
+        // Closing hides the board before the button is released, so
+        // the release suppression must run even when it is already
+        // hidden, or the app underneath gets a stray right-click
+        // release and shows its context menu (e.g. on the desktop).
+        if (!e.IsDown && e.Button == MouseButtonKind.Right &&
+            _suppressRightUpAfterClose)
+        {
+            _suppressRightUpAfterClose = false;
+            e.Handled = true;
+            return;
+        }
+        if (!e.IsDown && e.Button == MouseButtonKind.Left &&
+            _suppressLeftUpAfterQuadruple)
+        {
+            _suppressLeftUpAfterQuadruple = false;
+            e.Handled = true;
+            return;
+        }
+
         if (_board.IsVisible)
         {
             // Wheel rotation moves the text caret: up = left, down = right.
@@ -851,7 +870,6 @@ public sealed class AppController : IDisposable
         {
             RestoreIme();
         });
-        _sound.Play(ClickKind.Function);
     }
 
     private bool IsBoardInputContext(MouseHookEventArgs e)
@@ -1102,7 +1120,7 @@ public sealed class AppController : IDisposable
 
         _state = CandidateState.Launched;
         ClearKanaHistory();
-        _board.SetMode(BoardMode.Kana);
+        // Keep the board as it was when last closed.
 
         // Showing the board must not steal keyboard focus from the
         // text field, or the typed keys would go nowhere.
