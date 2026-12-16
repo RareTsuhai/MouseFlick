@@ -3,9 +3,7 @@
 パソコンのマウスでフリック入力する Windows 用ツールです。
 スマホのフリック入力をマウスでできるようにしたもので、普段の IME でそのまま漢字変換できます。
 
-<img width="800" height="450" alt="MouseFlick-CM" src="https://github.com/user-attachments/assets/15ccd087-1c17-46c1-82eb-8e5c8b036b0d" />
-
-バージョン 1.0
+バージョン 1.0.0
 © Rare⚡︎Tsuhai
 
 ## 使い方
