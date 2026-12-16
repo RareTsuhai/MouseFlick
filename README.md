@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/0cad2358-a155-442b-b041-4921ecce6c5e
+
 # MouseFlick
 
 パソコンのマウスでフリック入力する Windows 用ツールです。
