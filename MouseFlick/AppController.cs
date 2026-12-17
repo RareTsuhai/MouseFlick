@@ -513,7 +513,12 @@ public sealed class AppController : IDisposable
                     !_board.IsPointOnBoard(e.X, e.Y))
                     return;
 
-                if (!IsBoardInputContext(e))
+                // Wheel is only taken while actually editing text
+                // (caret/edit focus, or mid-composition). Merely being
+                // the window the board was opened on is not enough:
+                // that swallowed page scrolling in browsers.
+                if (!_compositionActive && !_conversionStarted &&
+                    !TextInputDetector.HasCaretOrEditFocusFast())
                     return; // normal scrolling outside text input
 
                 // First wheel tick during composition presses Space
