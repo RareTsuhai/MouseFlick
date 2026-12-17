@@ -10,8 +10,8 @@
     <Nullable>enable</Nullable>
     <AssemblyName>MouseFlick</AssemblyName>
     <RootNamespace>MouseFlick</RootNamespace>
-    <Version>1.0.0</Version>
-    <FileVersion>1.0.0.0</FileVersion>
+    <Version>1.0.1</Version>
+    <FileVersion>1.0.1.0</FileVersion>
     <Product>MouseFlick</Product>
     <Company>Rare⚡︎Tsuhai</Company>
     <Copyright>© Rare⚡︎Tsuhai</Copyright>

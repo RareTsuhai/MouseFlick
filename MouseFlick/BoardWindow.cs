@@ -211,23 +211,20 @@ public sealed class BoardWindow : Window
         const double gap = 18;
         const double gapAbove = 42; // a little higher above the caret
 
-        var boardLeft = cursorX + gap;
-        if (boardLeft + _settings.BoardWidth > work.Right)
-            boardLeft = cursorX - gap - _settings.BoardWidth;
-
-        double boardTop;
-        if (above)
-        {
-            boardTop = cursorY - gapAbove - _settings.BoardHeight;
-            if (boardTop < work.Top)
-                boardTop = cursorY + gap;
-        }
-        else
-        {
-            boardTop = cursorY + gap;
-            if (boardTop + _settings.BoardHeight > work.Bottom)
-                boardTop = cursorY - gapAbove - _settings.BoardHeight;
-        }
+        // No flipping to the other side of the cursor: clamp so the
+        // transparent flick margin stays inside the screen, i.e. the
+        // board stops one margin away from the edge.
+        // The left side only needs the full margin when mode keys flick
+        // left; with right flick, 10px from the edge is enough.
+        var leftGap = _settings.ModeFlickRight ? 10 : BoardMarginX;
+        var boardLeft = Math.Clamp(cursorX + gap,
+            work.Left + leftGap,
+            work.Right - BoardMarginX - _settings.BoardWidth);
+        var boardTop = Math.Clamp(
+            above ? cursorY - gapAbove - _settings.BoardHeight
+                  : cursorY + gap,
+            work.Top + BoardMarginY,
+            work.Bottom - BoardMarginY - _settings.BoardHeight);
 
         Left = Math.Clamp(boardLeft - BoardMarginX,
             work.Left - BoardMarginX, work.Right - Width + BoardMarginX);
