@@ -82,19 +82,23 @@ public static class TextInputDetector
 
     public static bool IsTextInputFocused()
     {
+        // Browsers/Electron report a Win32 caret even on plain
+        // pages, so for those the fast check cannot be trusted;
+        // UI Automation decides. Everywhere else the fast check
+        // is enough and UIA is skipped.
         try
         {
-            if (HasCaretOrEditFocus())
-                return true;
+            if (NeedsUiaCheck())
+                return HasUiaTextFocus();
         }
         catch
         {
-            // Fall through to UIA.
+            // Fall through to the fast check.
         }
 
         try
         {
-            return NeedsUiaCheck() && HasUiaTextFocus();
+            return HasCaretOrEditFocus();
         }
         catch
         {
@@ -209,20 +213,22 @@ public static class TextInputDetector
             return false;
 
         var controlType = element.Current.ControlType;
+        var hasValue = element.TryGetCurrentPattern(
+            ValuePattern.Pattern, out var valuePatternObj) &&
+            valuePatternObj is ValuePattern;
+        var isReadOnly = hasValue &&
+            ((ValuePattern)valuePatternObj!).Current.IsReadOnly;
+
+        // A plain web page reports as a Document too; only count
+        // documents that are actually editable (contenteditable),
+        // which expose a writable Value pattern.
         var isTextControl =
             controlType == ControlType.Edit ||
-            controlType == ControlType.Document ||
-            controlType == ControlType.ComboBox;
+            controlType == ControlType.ComboBox ||
+            (controlType == ControlType.Document && hasValue && !isReadOnly);
 
-        if (!isTextControl)
+        if (!isTextControl || isReadOnly)
             return false;
-
-        if (element.TryGetCurrentPattern(ValuePattern.Pattern, out var valuePatternObj) &&
-            valuePatternObj is ValuePattern valuePattern &&
-            valuePattern.Current.IsReadOnly)
-        {
-            return false;
-        }
 
         return element.Current.IsEnabled;
     }
